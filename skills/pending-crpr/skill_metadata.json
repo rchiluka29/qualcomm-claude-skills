@@ -1,5 +1,5 @@
 {
-  "name": "my-reviews",
+  "name": "pending-crpr",
   "version": "1.0.0",
   "summary": "Conversational, QGenie-powered interface to fetch pending Gerrit changes, GitHub PRs and Orbit CRs by just talking. No config files. Asks only for missing credentials. Supports multiple accounts per platform.",
   "read_only": true,

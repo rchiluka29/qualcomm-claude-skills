@@ -1,17 +1,16 @@
 ---
-name: my-reviews
+name: pending-crpr
 description: >
-  Conversational, QGenie-powered interface to fetch YOUR pending Gerrit changes,
-  GitHub PRs, and Orbit CRs — by just talking. No config files, no YAML, no
-  setup wizard. Claude asks only for what it cannot detect (usernames, tokens,
-  SSH key paths), understands any phrasing ("my corp login is rchiluka", "it's
-  in usr2"), and returns your results in plain English. Supports multiple
-  accounts per platform. NEVER writes to any system — read-only everywhere.
-  Use when you want to know: "what's pending on me", "show my Gerrit changes",
-  "any new CRs assigned to me", "what PRs need my review".
+  Show your pending code reviews and bug reports across Gerrit, GitHub, and
+  Orbit CR — just ask in plain English. No config files, no YAML, no setup
+  wizard. Auto-detects your Kerberos username and SSH key; asks only for what
+  it cannot find (usually just your GitHub handle, once). Understands any
+  phrasing: "show my pending CRs", "any gerrit changes waiting on me",
+  "what PRs need my review", "show everything open". QGenie-powered,
+  read-only everywhere. Tag with /pending-crpr to force this skill.
 ---
 
-# my-reviews
+# pending-crpr
 
 **Conversational. QGenie-powered. Read-only. No config files.**
 
