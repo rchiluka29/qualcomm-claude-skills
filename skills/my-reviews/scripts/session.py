@@ -43,7 +43,16 @@ class GitHubAccount:
 
     @property
     def token(self) -> str:
-        return os.environ.get(self.token_env, "")
+        # Env var first, then saved token file
+        t = os.environ.get(self.token_env, "")
+        if t:
+            return t
+        try:
+            from tracker.credentials import get_github_token
+            return get_github_token()
+        except Exception:
+            pass
+        return ""
 
     @property
     def token_present(self) -> bool:

@@ -217,11 +217,20 @@ def detect_and_report() -> dict:
             result["gerrit"]["detected_ssh_key"] = str(key_path)
             break
 
-    # GitHub — token presence only
-    result["github"]["token_present"] = bool(os.environ.get("GITHUB_TOKEN"))
+    # GitHub — check env var AND saved token file
+    try:
+        from tracker.credentials import get_github_token, keytab_exists
+        result["github"]["token_present"] = bool(get_github_token())
+        result["kerberos"]["keytab_exists"] = keytab_exists()
+    except Exception:
+        result["github"]["token_present"] = bool(os.environ.get("GITHUB_TOKEN"))
 
-    # ucra memory
-    ucra_mem = Path.home() / ".config" / "ucra" / "memory.json"
+    # ucra memory — use config_dir() not Path.home() (avoids quota-limited /usr2)
+    try:
+        from tracker.config_dir import config_dir
+        ucra_mem = config_dir() / "memory.json"
+    except Exception:
+        ucra_mem = Path.home() / ".config" / "ucra" / "memory.json"
     if ucra_mem.exists():
         try:
             mem = json.loads(ucra_mem.read_text())

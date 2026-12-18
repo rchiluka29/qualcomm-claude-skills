@@ -33,13 +33,15 @@ import subprocess
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from tracker.config_dir import config_dir
+
 # ── Qualcomm-specific defaults (this IS a Qualcomm team skill) ────────────────
 GERRIT_HOST_DEFAULT  = "review-android.quicinc.com"
 GERRIT_PORT_DEFAULT  = 29418
 GERRIT_WEB_DEFAULT   = "https://review-android.quicinc.com"
 KRB_REALM_DEFAULT    = "AP.QUALCOMM.COM"
 QUEST_BIN            = "/opt/quest/bin"
-MEMORY_PATH          = Path.home() / ".config" / "ucra" / "memory.json"
+MEMORY_PATH          = config_dir() / "memory.json"
 
 # SSH key filenames to try, in order of preference.
 _SSH_KEY_NAMES = ["id_ed25519", "id_ecdsa", "id_rsa"]

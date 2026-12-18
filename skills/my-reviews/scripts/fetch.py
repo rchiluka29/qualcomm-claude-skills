@@ -90,6 +90,12 @@ def _run_github(acc: GitHubAccount) -> List[dict]:
 def _run_orbit(acc: OrbitAccount) -> List[dict]:
     """Fetch Orbit CRs for one account."""
     try:
+        # Auto-refresh Kerberos ticket from keytab if available
+        try:
+            from tracker.credentials import auto_kinit
+            auto_kinit(acc.user)
+        except Exception:
+            pass
         from tracker.connectors.orbit_cr import OrbitCRConnector
         settings = _build_orbit_settings(acc)
         conn = OrbitCRConnector(settings)

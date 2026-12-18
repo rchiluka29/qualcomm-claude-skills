@@ -213,6 +213,13 @@ class OrbitCRConnector(Connector):
                     "watch_crs (QSWAT), or base_url+token (REST). Skipped.")
 
         if mode == "orbit_query":
+            # Auto-refresh Kerberos ticket from keytab if available
+            try:
+                from tracker.credentials import auto_kinit
+                username = (self.assignee_usernames or self.reporter_usernames or [""])[0]
+                auto_kinit(username)
+            except Exception:
+                pass
             return self._fetch_orbit_query()
         if mode == "qswat":
             return self._fetch_qswat()
