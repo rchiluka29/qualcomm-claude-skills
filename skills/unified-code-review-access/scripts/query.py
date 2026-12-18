@@ -23,6 +23,12 @@ import argparse
 import json
 import os
 import sys
+# Inject repo-local .packages/ so pip --target deps work without HOME quota issues
+_p = __import__('pathlib').Path(__file__).resolve()
+for _d in [_p, *_p.parents]:
+    if (_d / '.packages').is_dir():
+        import sys as _s; _s.path.insert(0, str(_d / '.packages')); break
+del _p, _d
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
