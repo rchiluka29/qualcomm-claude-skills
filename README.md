@@ -27,9 +27,18 @@ chmod +x install.sh
 
 That's it. Restart Claude Code and the skills are live.
 
-> **What install.sh does:** creates symlinks from `~/.claude/skills/` to this
-> repo directory, then runs `pip3 install -r requirements.txt`. Nothing is
-> written to system paths. To uninstall, delete the symlinks in `~/.claude/skills/`.
+> **What install.sh does:** auto-detects where Claude Code stores its skills
+> (checks `/local/mnt/workspace/$USER/.claude/` first, then `$HOME/.claude/`),
+> creates symlinks there, then runs `pip3 install -r requirements.txt`.
+> Nothing is written to system paths. To uninstall, delete the symlinks.
+
+**On Qualcomm machines with quota-limited HOME (`/usr2/...`)**, the script
+auto-detects `/local/mnt/workspace/$USER/.claude/skills` automatically.
+If detection fails for any reason, override manually:
+
+```bash
+CLAUDE_SKILLS_DIR=/local/mnt/workspace/$USER/.claude/skills ./install.sh
+```
 
 ---
 
