@@ -62,15 +62,21 @@ ucra memory. Fields to look for:
 | Orbit CR | username | Kerberos ticket | username from Kerberos; ticket from klist |
 
 **Rules for asking:**
-- Ask for ALL missing creds in ONE message, not one at a time.
+- **ONLY ask about platforms the user actually requested.** If the user asked
+  about CRs only, do NOT ask about GitHub. If they asked about Gerrit only,
+  do NOT ask about Orbit CR. Never treat a missing credential for an
+  unrequested platform as a blocker.
+- Ask for ALL missing creds (for requested platforms only) in ONE message.
 - Accept any phrasing — QGenie parses it. "my login is rchiluka",
   "it's rchiluka", "use rchiluka@qti..." all work.
 - If the user has MULTIPLE accounts for a platform (e.g. two Gerrit instances
   or two GitHub handles), accept a comma-separated list:
   "rchiluka, sbojja" → query both.
-- For GitHub token: tell the user it must be set as an env var:
-  `export GITHUB_TOKEN=ghp_...` — you cannot set env vars for them.
+- For GitHub token: it is saved during install. If still missing, tell the
+  user to run: `echo 'ghp_...' > ~/.config/ucra/github_token && chmod 600 ~/.config/ucra/github_token`
 - If the user says "skip [platform]", honour it — don't ask again.
+- If ALL credentials for the requested platforms are already detected → go
+  straight to Step 3. Do NOT ask anything.
 
 **Example first-ask message (all platforms, nothing known):**
 > "To fetch your reviews I need a few details:
