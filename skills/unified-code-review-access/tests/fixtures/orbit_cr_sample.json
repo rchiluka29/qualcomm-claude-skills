@@ -1,0 +1,44 @@
+{
+  "records": [
+    {
+      "id": "CR3881923",
+      "summary": "Audio glitch on resume",
+      "state": "Assigned",
+      "product": "audio-hal",
+      "assignee": {"username": "rchiluka"},
+      "reporter": {"username": "qa_user"},
+      "updated_at": "2026-12-13T09:00:00Z",
+      "last_modified_by": {"name": "QA User"}
+    },
+    {
+      "id": "CR3881999",
+      "summary": "Blocked on dependency",
+      "state": "Blocked",
+      "product": "pal",
+      "assignee": {"username": "rchiluka"},
+      "reporter": {"username": "rchiluka"},
+      "updated_at": "2026-12-01T09:00:00Z",
+      "last_modified_by": {"name": "Rohith Chiluka"}
+    },
+    {
+      "id": "CR3882000",
+      "summary": "Already fixed",
+      "state": "Fixed",
+      "product": "agm",
+      "assignee": {"username": "rchiluka"},
+      "reporter": {"username": "rchiluka"},
+      "updated_at": "2026-11-20T09:00:00Z",
+      "last_modified_by": {"name": "Rohith Chiluka"}
+    },
+    {
+      "id": "CR3882100",
+      "summary": "Not mine at all",
+      "state": "Assigned",
+      "product": "camera",
+      "assignee": {"username": "otherdev"},
+      "reporter": {"username": "otherdev"},
+      "updated_at": "2026-12-12T09:00:00Z",
+      "last_modified_by": {"name": "Other Dev"}
+    }
+  ]
+}

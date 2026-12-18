@@ -1,0 +1,86 @@
+{
+  "items": [
+    {
+      "relationship": "owner",
+      "search": {
+        "id": 1001,
+        "number": 42,
+        "title": "Add retry to uploader",
+        "html_url": "https://github.com/acme/tools/pull/42",
+        "state": "open",
+        "user": {"login": "rchiluka"},
+        "updated_at": "2026-12-10T10:00:00Z",
+        "repository_url": "https://api.github.com/repos/acme/tools"
+      },
+      "detail": {
+        "pr": {"merged_at": null, "mergeable": true, "head": {"sha": "abc"}},
+        "reviews": [{"user": {"login": "reviewerA"}, "state": "CHANGES_REQUESTED"}],
+        "ci": {"state": "success"}
+      }
+    },
+    {
+      "relationship": "owner",
+      "search": {
+        "id": 1002,
+        "number": 43,
+        "title": "CI is red here",
+        "html_url": "https://github.com/acme/tools/pull/43",
+        "state": "open",
+        "user": {"login": "rchiluka"},
+        "updated_at": "2026-12-12T10:00:00Z",
+        "repository_url": "https://api.github.com/repos/acme/tools"
+      },
+      "detail": {
+        "pr": {"merged_at": null, "mergeable": false, "head": {"sha": "def"}},
+        "reviews": [],
+        "ci": {"state": "failure"}
+      }
+    },
+    {
+      "relationship": "owner",
+      "search": {
+        "id": 1003,
+        "number": 44,
+        "title": "Approved not merged",
+        "html_url": "https://github.com/acme/tools/pull/44",
+        "state": "open",
+        "user": {"login": "rchiluka"},
+        "updated_at": "2026-12-11T10:00:00Z",
+        "repository_url": "https://api.github.com/repos/acme/tools"
+      },
+      "detail": {
+        "pr": {"merged_at": null, "mergeable": true, "head": {"sha": "ghi"}},
+        "reviews": [{"user": {"login": "reviewerA"}, "state": "APPROVED"}],
+        "ci": {"state": "success"}
+      }
+    },
+    {
+      "relationship": "owner",
+      "search": {
+        "id": 1004,
+        "number": 45,
+        "title": "Detail fetch failed here",
+        "html_url": "https://github.com/acme/tools/pull/45",
+        "state": "open",
+        "user": {"login": "rchiluka"},
+        "updated_at": "2026-12-09T10:00:00Z",
+        "repository_url": "https://api.github.com/repos/acme/tools"
+      },
+      "detail": null
+    },
+    {
+      "relationship": "owner",
+      "search": {
+        "id": 1005,
+        "number": 46,
+        "title": "NOT mine, wrong author",
+        "html_url": "https://github.com/acme/tools/pull/46",
+        "state": "open",
+        "user": {"login": "someoneelse"},
+        "updated_at": "2026-12-08T10:00:00Z",
+        "repository_url": "https://api.github.com/repos/acme/tools"
+      },
+      "detail": {"pr": {"merged_at": null, "head": {"sha": "zzz"}}, "reviews": [], "ci": {"state": "success"}}
+    }
+  ]
+}

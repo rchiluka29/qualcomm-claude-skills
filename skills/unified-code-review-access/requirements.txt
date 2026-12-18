@@ -1,0 +1,5 @@
+openpyxl>=3.1
+PyYAML>=6.0
+requests>=2.31
+# test-only:
+pytest>=7.0

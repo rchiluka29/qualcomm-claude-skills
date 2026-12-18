@@ -1,0 +1,22 @@
+# Never commit personal config or secrets — only the *.example templates are shared.
+config/config.yaml
+*.env
+env
+*.keytab
+*.pem
+id_*            # ssh keys
+
+# Per-user generated output (not part of the skill).
+*.xlsx
+!assets/tracker_template.xlsx   # keep the shipped template
+state.json
+memory.json
+*.log
+
+# Python / tooling noise.
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.DS_Store

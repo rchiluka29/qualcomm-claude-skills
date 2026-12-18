@@ -1,0 +1,33 @@
+# unified-code-review-access — example crontab for the unattended daily run.
+#
+# Install:  crontab -e   then paste a line below (adjust paths).
+# Verify :  crontab -l
+#
+# Secrets NEVER go in this file or in config.yaml. Put them in an env file
+# (chmod 600), e.g. ~/.config/ucra/env, and point run_daily.sh at it.
+#
+# ~/.config/ucra/env  (example; keep readable only by you):
+#   export GITHUB_TOKEN=ghp_xxx                 # read-only PAT
+#   export GERRIT_USER=<your-gerrit-username>
+#   export GERRIT_SSH_KEY_FILE=/absolute/path/.ssh/id_rsa  # passwd home key
+#   export UCRA_CONFIG=/path/to/skills/unified-code-review-access/config/config.yaml
+#   # For unattended Orbit (Kerberos) you MUST supply a keytab — without it,
+#   # Orbit is reported BLOCKED each run (tickets expire ~10h):
+#   export UCRA_KEYTAB=/home/<you>/.krb5/<you>.keytab
+#   export UCRA_KRB_PRINCIPAL=<you>@YOUR.REALM.COM
+#
+# Run every weekday at 08:17 local (off the :00 mark on purpose):
+17 8 * * 1-5  /path/to/skills/unified-code-review-access/scripts/run_daily.sh ~/.config/ucra/env >> /tmp/ucra_cron.log 2>&1
+#
+# Twice a day (08:17 and 15:47):
+# 47 15 * * 1-5 /path/to/skills/unified-code-review-access/scripts/run_daily.sh ~/.config/ucra/env >> /tmp/ucra_cron.log 2>&1
+#
+# Notes:
+#  - For cron, set output.base_dir in config.yaml to a FIXED absolute folder
+#    (e.g. base_dir: /home/you/ucra-out) so tracker.xlsx/state.json always land
+#    in the same place and change-detection (dedupe) stays stable. With the
+#    default base_dir: cwd, cron would write to the job's working directory.
+#  - run_daily.sh takes a single-instance lock, so overlapping cron fires are safe.
+#  - It retries transient failures (exit 2) with backoff and enforces a timeout.
+#  - Email stays OFF unless config output.mode=email/both AND email.enabled=true
+#    AND TRACKER_EMAIL_AUTHORIZED=1 in the env file (triple gate).

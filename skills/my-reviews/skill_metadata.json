@@ -1,0 +1,25 @@
+{
+  "name": "my-reviews",
+  "version": "1.0.0",
+  "summary": "Conversational, QGenie-powered interface to fetch pending Gerrit changes, GitHub PRs and Orbit CRs by just talking. No config files. Asks only for missing credentials. Supports multiple accounts per platform.",
+  "read_only": true,
+  "writes_to_remote_systems": false,
+  "llm_calls_on_common_path": 1,
+  "llm_provider": "QGenie (qgenie-api.qualcomm.com)",
+  "llm_usage": "credential extraction from free-text user input only",
+  "entrypoints": {
+    "query": "scripts/query.py"
+  },
+  "connectors": ["gerrit", "github", "orbit_cr"],
+  "auth": {
+    "gerrit": "ssh-key (auto-detected or user-provided)",
+    "github": "api-token ($GITHUB_TOKEN env var)",
+    "orbit_cr": "kerberos ticket (kinit)"
+  },
+  "multi_account_support": true,
+  "config_file_required": false,
+  "reuses_connectors_from": "unified-code-review-access",
+  "python": ">=3.10",
+  "dependencies": ["requests", "pyyaml", "openpyxl"],
+  "secrets_policy": "never stored; env-var names and file paths only; GITHUB_TOKEN never printed"
+}

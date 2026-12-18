@@ -1,0 +1,32 @@
+{
+  "name": "unified-code-review-access",
+  "version": "1.0.0",
+  "summary": "One read-only interface to your code reviews across Gerrit, GitHub and Orbit CR, with natural-language queries, per-platform auth validation, deterministic classification, an Excel dashboard, and unattended cron support.",
+  "read_only": true,
+  "writes_to_remote_systems": false,
+  "llm_calls_on_common_path": 0,
+  "entrypoints": {
+    "query": "scripts/query.py",
+    "preflight": "scripts/preflight.py",
+    "daily_run": "scripts/main.py",
+    "cron_wrapper": "scripts/run_daily.sh"
+  },
+  "run": "python3 scripts/query.py --config config/config.yaml \"show my pending reviews\"",
+  "connectors": ["gerrit", "github", "orbit_cr"],
+  "auth": {
+    "gerrit": "ssh-key",
+    "github": "api-token (read-only PAT, env var only)",
+    "orbit_cr": "kerberos (SPNEGO); unattended requires a keytab"
+  },
+  "validation_status": {
+    "gerrit": "PASSED — validated by maintainer; run `python3 scripts/preflight.py --live` to verify your own access",
+    "github": "PASSED — validated by maintainer; run `python3 scripts/preflight.py --live` to verify your own access",
+    "orbit_cr": "PASSED — validated by maintainer; run `python3 scripts/preflight.py --live` to verify your own access",
+    "tests": "54 passed"
+  },
+  "outputs": ["natural-language answer", "tracker.xlsx", "state.json", "tracker.log", "stdout digest"],
+  "email": "off by default (triple-gated: output.mode + email.enabled + TRACKER_EMAIL_AUTHORIZED=1)",
+  "python": ">=3.10",
+  "dependencies": ["openpyxl", "pyyaml", "requests"],
+  "secrets_policy": "never stored in config/skill; only env-var names and file paths. Keytab/env files chmod 600."
+}

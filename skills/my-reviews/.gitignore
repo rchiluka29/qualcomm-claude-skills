@@ -1,0 +1,20 @@
+# Credentials and secrets — never commit
+*.keytab
+*.pem
+id_*
+*.env
+env
+session.json
+
+# Generated output
+*.xlsx
+*.log
+state.json
+
+# Python noise
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.DS_Store

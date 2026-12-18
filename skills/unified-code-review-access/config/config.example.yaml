@@ -1,0 +1,116 @@
+# unified-code-review-access configuration (EXAMPLE)
+# Copy to config.yaml and edit. NEVER put tokens/passwords/keytab contents here —
+# this file only names environment variables and file PATHS. The secret values
+# live in your shell / env file / keyring. A leaked config leaks nothing.
+
+identity:
+  # Each platform identifies YOU using its OWN setting (you do not have to map
+  # names to platforms — the skill never cross-wires them):
+  #   Gerrit  -> your SSH account        (connectors.gerrit.user + your SSH key)
+  #   GitHub  -> your token's account    ($GITHUB_TOKEN == the identity)
+  #   Orbit   -> connectors.orbit_cr.assignee_usernames
+  # This top-level list is just every handle you go by, used to LABEL an item as
+  # "mine" no matter which system it came from. Matching is exact
+  # (case-insensitive), never fuzzy — so list each real variant.
+  usernames:
+    - <your-corp-username>    # Gerrit + Orbit handle (e.g. jsmith)
+    - <your-github-handle>    # GitHub handle — often differs from corp! (e.g. jsmith-gh)
+  emails:
+    - <you>@your-company.com
+  aliases: []
+
+rules:
+  idle_days_threshold: 5        # waiting items idle >= this -> nudged to ACTION_REQUIRED
+  high_priority_idle_days: 10   # idle >= this -> HIGH priority
+  stale_data_hours: 48
+
+output:
+  mode: excel                   # excel | email | both   (keep "excel" unless email is set up)
+  # base_dir decides where RELATIVE paths below are created:
+  #   cwd    -> the folder you run the command from (DEFAULT; the file appears
+  #             right where you are)
+  #   config -> next to this config.yaml
+  #   /abs/path -> a fixed folder (RECOMMENDED for cron, so state.json is stable)
+  base_dir: cwd
+  excel_path: tracker.xlsx      # -> ./tracker.xlsx by default
+  state_path: state.json
+  log_path: tracker.log
+
+connectors:
+
+  # ---- Gerrit: SSH key auth ---------------------------------------------------
+  gerrit:
+    enabled: true
+    host: your-gerrit-host.example.com    # e.g. review-android.quicinc.com
+    port: 29418
+    user: <your-gerrit-username>          # or leave blank to use $GERRIT_USER
+    # IMPORTANT: SSH authenticates from the passwd home (e.g. /usr2/<user>), NOT
+    # $HOME. Pin the absolute path to the key that is actually authorized:
+    ssh_key_file: /absolute/path/to/.ssh/id_rsa   # or set $GERRIT_SSH_KEY_FILE
+    web_base: https://your-gerrit-host.example.com
+    queries:
+      - "status:open (owner:self OR reviewer:self)"
+      - "status:merged owner:self limit:25"
+    # Offline testing only:
+    # fixture_file: ../tests/fixtures/gerrit_sample.json
+
+  # ---- GitHub: read-only API token -------------------------------------------
+  github:
+    enabled: true
+    api_base: https://api.github.com     # or your GitHub Enterprise API base
+    token_env: GITHUB_TOKEN              # export this; NEVER inline the token here
+    fetch_details: true
+    max_items: 50
+    completed_lookback_days: 7
+    # fixture_file: ../tests/fixtures/github_sample.json
+
+  # ---- Orbit CR: Kerberos auto-discovery (MODE C, recommended) ---------------
+  orbit_cr:
+    enabled: true
+    # Lists every CR where you are the Assignee by running Orbit's own query
+    # engine (POST /api/query/run), authenticated with your Kerberos ticket.
+    # Newly-assigned CRs appear automatically — you never maintain a list.
+    mode: orbit_query
+    assignee_usernames: [<your-corp-username>]  # default: your identity usernames
+    # reporter_usernames: [<your-corp-username>]  # also track CRs you filed (OWNER)
+    # krb5ccname: /tmp/krb5cc_<uid>              # else uses $KRB5CCNAME / default cache
+
+    # Unattended (cron) Kerberos. Interactive `kinit` tickets expire ~10h, so a
+    # keytab is REQUIRED for cron. If no keytab is configured/present, preflight
+    # marks Orbit BLOCKED (it is never faked):
+    # kerberos:
+    #   keytab: /home/<you>/.krb5/<you>.keytab   # path only, chmod 600
+    #   principal: <you>@YOUR.REALM.COM
+
+    # orbit_landing_url: https://orbit/
+    # orbit_query_url:  https://orbit-sd/api/query/run
+    # application_source: Sequoia Web
+    # max_items: 200
+    # completed_statuses: [Closed, CannotDuplicate, Duplicate, NotAProblem,
+    #                      NotReproducible, Verified, Resolved, Rejected]
+    # blocked_statuses:  [OnHold, Blocked, Waiting, Deferred]
+    #
+    # MODE A — QSWAT summary watch-list (fallback, no credentials needed):
+    #   mode: qswat
+    #   watch_crs: [3881923, 4528209]
+    #   watch_relationship: monitoring
+    #
+    # MODE B — generic REST adapter / offline fixture:
+    #   mode: rest
+    #   base_url: ""; list_path: /crs; token_env: ORBIT_CR_TOKEN
+    #   field_map: { id: id, title: summary, status: state, ... }
+    #   fixture_file: ../tests/fixtures/orbit_cr_sample.json
+
+# Email is OFF by default. Triple gate on purpose: output.mode in (email,both)
+# AND email.enabled true AND the authorize env var == "1" at send time.
+email:
+  enabled: false
+  backend: smtp                 # smtp | graph
+  authorize_env: TRACKER_EMAIL_AUTHORIZED   # must equal "1" at send time
+  from: ""
+  to: []
+  smtp_host: ""
+  smtp_port: 587
+  starttls: true
+  user_env: TRACKER_SMTP_USER
+  password_env: TRACKER_SMTP_PASSWORD
